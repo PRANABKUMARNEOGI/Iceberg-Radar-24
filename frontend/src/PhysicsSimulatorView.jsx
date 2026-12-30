@@ -156,7 +156,7 @@ function simulateLocally(p) {
     const currMass = currVol * (p.ice_density / 1000);
     const massRetainedPct = Math.max(0, Math.min(100, (currMass / Math.max(mass_gt, 1e-6)) * 100));
 
-    if (day === 0 || day === steps || day % sampleInterval === 0) {
+    if (day == 0 || day == steps || day % sampleInterval === 0) {
       timeline.push({
         day,
         thickness_m: Number(currThickness.toFixed(2)),
@@ -322,10 +322,10 @@ export default function PhysicsSimulatorView() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-chartline pb-4">
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Atom className="w-5 h-5 text-cyan-400" /> Cryosphere Physics &amp; Drift Simulator
+          <h2 className="text-xl font-bold text-frost flex items-center gap-2 tracking-tight">
+            <Atom className="w-5 h-5 text-glacier" /> Cryosphere Physics &amp; Drift Simulator
           </h2>
           <p className="text-xs text-slate-400 mt-1">
             Coupled Archimedes hydrostatics, Ekman-Coriolis drift forcing, seabed grounding &amp; basal thermal ablation
@@ -334,10 +334,10 @@ export default function PhysicsSimulatorView() {
 
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold border ${
+            className={`px-2.5 py-1 rounded text-[10px] font-mono font-bold border ${
               engineSource === 'api'
-                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                ? 'bg-kelp/15 text-kelp border-kelp/35'
+                : 'bg-glacier/15 text-glacier border-glacier/35'
             }`}
           >
             {loading ? 'COMPUTING...' : engineSource === 'api' ? 'FASTAPI PHYSICS ENGINE' : 'LOCAL PHYSICS ENGINE'}
@@ -348,7 +348,7 @@ export default function PhysicsSimulatorView() {
               key={preset.id}
               type="button"
               onClick={() => setParams(preset.params)}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-cyan-300 cursor-pointer transition"
+              className="px-3 py-1.5 rounded-lg bg-bulkhead hover:bg-deck border border-chartline text-xs font-mono font-semibold text-glacier cursor-pointer transition"
             >
               {preset.label}
             </button>
@@ -357,9 +357,9 @@ export default function PhysicsSimulatorView() {
           <button
             type="button"
             onClick={() => runSimulation(params)}
-            className="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition"
+            className="px-3 py-1.5 rounded-lg bg-glacier hover:bg-cyan-300 text-abyss text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer transition"
           >
-            <Play className="w-3.5 h-3.5" /> Run
+            <Play className="w-3.5 h-3.5" /> RUN
           </button>
         </div>
       </div>
@@ -370,9 +370,9 @@ export default function PhysicsSimulatorView() {
           {result.warnings.map((warn, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-xs"
+              className="flex items-start gap-2.5 p-3 rounded-lg bg-amber-950/40 border border-beacon/45 text-amber-200 text-xs font-mono"
             >
-              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <AlertTriangle className="w-4 h-4 text-beacon shrink-0 mt-0.5" />
               <span>{warn}</span>
             </div>
           ))}
@@ -382,30 +382,30 @@ export default function PhysicsSimulatorView() {
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Controls Column */}
-        <div className="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-5">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Gauge className="w-4 h-4 text-cyan-400" /> Physical Parameters
+        <div className="lg:col-span-5 console-panel rounded-xl p-5 space-y-5">
+          <div className="flex items-center justify-between border-b border-chartline pb-3">
+            <h3 className="text-sm font-bold text-frost flex items-center gap-2 font-mono uppercase tracking-wider">
+              <Gauge className="w-4 h-4 text-glacier" /> Physical Parameters
             </h3>
             <button
               type="button"
               onClick={() => setParams(PRESETS[0].params)}
-              className="text-[11px] text-slate-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-mono text-slate-400 hover:text-glacier flex items-center gap-1 cursor-pointer"
             >
-              <RotateCcw className="w-3 h-3" /> Reset
+              <RotateCcw className="w-3 h-3" /> RESET
             </button>
           </div>
 
           {/* Geometry & Hydrostatics */}
           <div className="space-y-3">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-glacier font-bold">
               Hull Geometry &amp; Bathymetry
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1">
                 <span className="text-slate-300">Surface Area</span>
-                <span className="font-mono text-cyan-300">{params.area_km2.toLocaleString()} km²</span>
+                <span className="font-mono text-glacier">{params.area_km2.toLocaleString()} km²</span>
               </div>
               <input
                 type="range"
@@ -414,14 +414,14 @@ export default function PhysicsSimulatorView() {
                 step="10"
                 value={params.area_km2}
                 onChange={(e) => updateParam('area_km2', e.target.value)}
-                className="w-full accent-cyan-500 cursor-pointer"
+                className="w-full accent-glacier cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1">
                 <span className="text-slate-300">Freeboard Height (above water)</span>
-                <span className="font-mono text-cyan-300">{params.freeboard_m} m</span>
+                <span className="font-mono text-glacier">{params.freeboard_m} m</span>
               </div>
               <input
                 type="range"
@@ -430,7 +430,7 @@ export default function PhysicsSimulatorView() {
                 step="1"
                 value={params.freeboard_m}
                 onChange={(e) => updateParam('freeboard_m', e.target.value)}
-                className="w-full accent-cyan-500 cursor-pointer"
+                className="w-full accent-glacier cursor-pointer"
               />
             </div>
 
@@ -438,7 +438,7 @@ export default function PhysicsSimulatorView() {
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
                   <span className="text-slate-400">Ice Density</span>
-                  <span className="font-mono text-white">{params.ice_density} kg/m³</span>
+                  <span className="font-mono text-frost">{params.ice_density} kg/m³</span>
                 </div>
                 <input
                   type="range"
@@ -447,14 +447,14 @@ export default function PhysicsSimulatorView() {
                   step="1"
                   value={params.ice_density}
                   onChange={(e) => updateParam('ice_density', e.target.value)}
-                  className="w-full accent-cyan-500 cursor-pointer"
+                  className="w-full accent-glacier cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
                   <span className="text-slate-400">Seabed Depth</span>
-                  <span className="font-mono text-white">{params.seabed_depth_m} m</span>
+                  <span className="font-mono text-frost">{params.seabed_depth_m} m</span>
                 </div>
                 <input
                   type="range"
@@ -463,15 +463,15 @@ export default function PhysicsSimulatorView() {
                   step="10"
                   value={params.seabed_depth_m}
                   onChange={(e) => updateParam('seabed_depth_m', e.target.value)}
-                  className="w-full accent-cyan-500 cursor-pointer"
+                  className="w-full accent-glacier cursor-pointer"
                 />
               </div>
             </div>
           </div>
 
           {/* Ocean & Atmospheric Forcing */}
-          <div className="space-y-3 pt-3 border-t border-slate-800">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
+          <div className="space-y-3 pt-3 border-t border-chartline">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-kelp font-bold">
               Ocean &amp; Atmospheric Forcing
             </div>
 
@@ -479,9 +479,9 @@ export default function PhysicsSimulatorView() {
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
                   <span className="text-slate-400 flex items-center gap-1">
-                    <Thermometer className="w-3 h-3 text-rose-400" /> SST
+                    <Thermometer className="w-3 h-3 text-kelvin" /> SST
                   </span>
-                  <span className="font-mono text-white">{params.sst_c.toFixed(1)} °C</span>
+                  <span className="font-mono text-frost">{params.sst_c.toFixed(1)} °C</span>
                 </div>
                 <input
                   type="range"
@@ -497,7 +497,7 @@ export default function PhysicsSimulatorView() {
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
                   <span className="text-slate-400">Deep Water</span>
-                  <span className="font-mono text-white">{params.subsurface_temp_c.toFixed(1)} °C</span>
+                  <span className="font-mono text-frost">{params.subsurface_temp_c.toFixed(1)} °C</span>
                 </div>
                 <input
                   type="range"
@@ -515,9 +515,9 @@ export default function PhysicsSimulatorView() {
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
                   <span className="text-slate-400 flex items-center gap-1">
-                    <Wind className="w-3 h-3 text-cyan-400" /> Wind Speed
+                    <Wind className="w-3 h-3 text-glacier" /> Wind Speed
                   </span>
-                  <span className="font-mono text-white">{params.wind_speed_kts} kts</span>
+                  <span className="font-mono text-frost">{params.wind_speed_kts} kts</span>
                 </div>
                 <input
                   type="range"
@@ -526,16 +526,16 @@ export default function PhysicsSimulatorView() {
                   step="1"
                   value={params.wind_speed_kts}
                   onChange={(e) => updateParam('wind_speed_kts', e.target.value)}
-                  className="w-full accent-cyan-500 cursor-pointer"
+                  className="w-full accent-glacier cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
                   <span className="text-slate-400 flex items-center gap-1">
-                    <Waves className="w-3 h-3 text-sky-400" /> Current
+                    <Waves className="w-3 h-3 text-sonar" /> Current
                   </span>
-                  <span className="font-mono text-white">{params.current_speed_kts.toFixed(1)} kts</span>
+                  <span className="font-mono text-frost">{params.current_speed_kts.toFixed(1)} kts</span>
                 </div>
                 <input
                   type="range"
@@ -553,7 +553,7 @@ export default function PhysicsSimulatorView() {
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
                   <span className="text-slate-400">Wind Bearing</span>
-                  <span className="font-mono text-white">{params.wind_dir_deg}°</span>
+                  <span className="font-mono text-frost">{params.wind_dir_deg}°</span>
                 </div>
                 <input
                   type="range"
@@ -562,7 +562,7 @@ export default function PhysicsSimulatorView() {
                   step="5"
                   value={params.wind_dir_deg}
                   onChange={(e) => updateParam('wind_dir_deg', e.target.value)}
-                  className="w-full accent-cyan-500 cursor-pointer"
+                  className="w-full accent-glacier cursor-pointer"
                 />
               </div>
 
@@ -571,7 +571,7 @@ export default function PhysicsSimulatorView() {
                   <span className="text-slate-400 flex items-center gap-1">
                     <Clock className="w-3 h-3 text-slate-400" /> Horizon
                   </span>
-                  <span className="font-mono text-white">{params.days} days</span>
+                  <span className="font-mono text-frost">{params.days} days</span>
                 </div>
                 <input
                   type="range"
@@ -591,29 +591,29 @@ export default function PhysicsSimulatorView() {
         <div className="lg:col-span-7 space-y-5">
           {/* Top KPI Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+            <div className="console-panel rounded-xl p-3.5">
               <span className="text-[10px] font-mono text-slate-400 uppercase">Total Thickness</span>
-              <div className="text-lg font-mono font-black text-white mt-0.5">
+              <div className="text-lg font-mono font-black text-frost mt-0.5">
                 {hydro.thickness_m} m
               </div>
-              <span className="text-[10px] text-cyan-400 font-mono">
+              <span className="text-[10px] text-glacier font-mono">
                 {hydro.submerged_pct}% submerged
               </span>
             </div>
 
-            <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+            <div className="console-panel rounded-xl p-3.5">
               <span className="text-[10px] font-mono text-slate-400 uppercase">Net Drift Vector</span>
-              <div className="text-lg font-mono font-black text-emerald-400 mt-0.5">
+              <div className="text-lg font-mono font-black text-kelp mt-0.5">
                 {drift.speed_kts} kts
               </div>
               <span className="text-[10px] text-slate-400 font-mono">
-                Heading {drift.bearing_deg}° ({drift.total_distance_km} km)
+                HDG {drift.bearing_deg}° ({drift.total_distance_km} km)
               </span>
             </div>
 
-            <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+            <div className="console-panel rounded-xl p-3.5">
               <span className="text-[10px] font-mono text-slate-400 uppercase">Ablation Rate</span>
-              <div className="text-lg font-mono font-black text-rose-400 mt-0.5">
+              <div className="text-lg font-mono font-black text-kelvin mt-0.5">
                 {melt.total_thickness_melt_m_day} m/d
               </div>
               <span className="text-[10px] text-slate-400 font-mono">
@@ -621,9 +621,9 @@ export default function PhysicsSimulatorView() {
               </span>
             </div>
 
-            <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+            <div className="console-panel rounded-xl p-3.5">
               <span className="text-[10px] font-mono text-slate-400 uppercase">Est. Lifetime</span>
-              <div className="text-lg font-mono font-black text-cyan-300 mt-0.5">
+              <div className="text-lg font-mono font-black text-sonar mt-0.5">
                 {melt.estimated_lifetime_years} yr
               </div>
               <span className="text-[10px] text-slate-400 font-mono">
@@ -635,29 +635,29 @@ export default function PhysicsSimulatorView() {
           {/* Hydrostatic Cross-Section + Mass Retention Curve */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Hydrostatic Cross-Section */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+            <div className="console-panel rounded-xl p-4 flex flex-col justify-between">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Anchor className="w-3.5 h-3.5 text-cyan-400" /> Hydrostatic Equilibrium
+                <span className="text-xs font-bold text-frost flex items-center gap-1.5 font-mono uppercase">
+                  <Anchor className="w-3.5 h-3.5 text-glacier" /> Hydrostatic Equilibrium
                 </span>
                 <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                  className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
                     hydro.grounded
-                      ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                      : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                      ? 'bg-kelvin/20 text-kelvin border-kelvin/40'
+                      : 'bg-kelp/15 text-kelp border-kelp/35'
                   }`}
                 >
                   {hydro.grounded ? 'GROUNDED' : hydro.stability_state}
                 </span>
               </div>
 
-              <div className="relative h-48 rounded-xl overflow-hidden border border-slate-800 bg-gradient-to-b from-slate-950 via-sky-950/60 to-slate-950">
+              <div className="relative h-48 rounded-lg overflow-hidden border border-chartline bg-gradient-to-b from-abyss via-[#072238] to-abyss">
                 {/* Waterline */}
                 <div
                   style={{ top: `${waterlinePct}%` }}
-                  className="absolute left-0 right-0 border-t-2 border-dashed border-cyan-400/70 z-10"
+                  className="absolute left-0 right-0 border-t-2 border-dashed border-glacier/70 z-10"
                 >
-                  <span className="absolute right-2 -top-4 text-[9px] font-mono text-cyan-300">
+                  <span className="absolute right-2 -top-4 text-[9px] font-mono text-glacier">
                     0m Waterline
                   </span>
                 </div>
@@ -668,12 +668,12 @@ export default function PhysicsSimulatorView() {
                     top: `${Math.max(4, waterlinePct - (hydro.freeboard_m / maxDepth) * 100)}%`,
                     height: `${Math.max(16, (hydro.freeboard_m / maxDepth) * 100 + keelHeightPct)}%`,
                   }}
-                  className="absolute left-1/2 -translate-x-1/2 w-36 rounded-lg bg-gradient-to-b from-white via-cyan-100 to-sky-400/80 border border-white/70 shadow-lg flex flex-col justify-between p-1.5 text-center"
+                  className="absolute left-1/2 -translate-x-1/2 w-36 rounded bg-gradient-to-b from-frost via-cyan-100 to-sky-400/80 border border-white/70 shadow-lg flex flex-col justify-between p-1.5 text-center"
                 >
-                  <span className="text-[9px] font-mono font-bold text-slate-900">
+                  <span className="text-[9px] font-mono font-bold text-abyss">
                     +{hydro.freeboard_m}m
                   </span>
-                  <span className="text-[9px] font-mono font-bold text-slate-950">
+                  <span className="text-[9px] font-mono font-bold text-abyss">
                     -{hydro.keel_m}m Keel
                   </span>
                 </div>
@@ -681,12 +681,12 @@ export default function PhysicsSimulatorView() {
                 {/* Seabed */}
                 <div
                   style={{ top: `${seabedPct}%` }}
-                  className="absolute left-0 right-0 bottom-0 bg-amber-950/70 border-t-2 border-amber-600/70 flex items-center justify-between px-3"
+                  className="absolute left-0 right-0 bottom-0 bg-amber-950/70 border-t-2 border-beacon/70 flex items-center justify-between px-3"
                 >
-                  <span className="text-[9px] font-mono text-amber-300 font-bold">
+                  <span className="text-[9px] font-mono text-beacon font-bold">
                     Seabed: -{params.seabed_depth_m} m
                   </span>
-                  <span className="text-[9px] font-mono text-slate-300">
+                  <span className="text-[9px] font-mono text-frost">
                     Clearance: {hydro.clearance_m} m
                   </span>
                 </div>
@@ -694,21 +694,24 @@ export default function PhysicsSimulatorView() {
             </div>
 
             {/* Mass Retention Curve */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+            <div className="console-panel rounded-xl p-4 flex flex-col justify-between">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-emerald-400" /> Mass Retention ({params.days}d)
+                <span className="text-xs font-bold text-frost flex items-center gap-1.5 font-mono uppercase">
+                  <Activity className="w-3.5 h-3.5 text-kelp" /> Mass Retention ({params.days}d)
                 </span>
                 <span className="text-[10px] font-mono text-slate-400">
                   Initial: {hydro.mass_gt} Gt
                 </span>
               </div>
 
-              <svg viewBox="0 0 320 90" className="w-full h-32 bg-slate-950/80 rounded-xl border border-slate-800 p-2">
+              <svg viewBox="0 0 320 90" className="w-full h-32 console-well rounded-lg p-2">
+                <line x1="0" y1="22" x2="320" y2="22" stroke="#17344d" strokeDasharray="3 3" strokeWidth="0.7" />
+                <line x1="0" y1="45" x2="320" y2="45" stroke="#17344d" strokeDasharray="3 3" strokeWidth="0.7" />
+                <line x1="0" y1="68" x2="320" y2="68" stroke="#17344d" strokeDasharray="3 3" strokeWidth="0.7" />
                 {massCurvePoints && (
                   <polyline
                     fill="none"
-                    stroke="#22d3ee"
+                    stroke="#5ce1e6"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -718,36 +721,36 @@ export default function PhysicsSimulatorView() {
               </svg>
 
               <div className="grid grid-cols-3 gap-2 pt-2 text-[10px] font-mono">
-                <div className="bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800">
-                  <span className="text-slate-500 block">WIND FORCE</span>
-                  <span className="text-cyan-300 font-bold">{drift.wind_force_mn} MN</span>
+                <div className="console-well px-2.5 py-1.5 rounded">
+                  <span className="text-slate-400 block">WIND FORCE</span>
+                  <span className="text-glacier font-bold">{drift.wind_force_mn} MN</span>
                 </div>
-                <div className="bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800">
-                  <span className="text-slate-500 block">WATER DRAG</span>
-                  <span className="text-sky-300 font-bold">{drift.water_drag_mn} MN</span>
+                <div className="console-well px-2.5 py-1.5 rounded">
+                  <span className="text-slate-400 block">WATER DRAG</span>
+                  <span className="text-sonar font-bold">{drift.water_drag_mn} MN</span>
                 </div>
-                <div className="bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800">
-                  <span className="text-slate-500 block">SLR IMPACT</span>
-                  <span className="text-emerald-300 font-bold">+{hydro.slr_microns} µm</span>
+                <div className="console-well px-2.5 py-1.5 rounded">
+                  <span className="text-slate-400 block">SLR IMPACT</span>
+                  <span className="text-kelp font-bold">+{hydro.slr_microns} µm</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Trajectory Table */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <div className="console-panel rounded-xl p-4">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-cyan-400" /> Coupled Trajectory &amp; Ablation Log
+              <h3 className="text-xs font-bold text-frost flex items-center gap-1.5 font-mono uppercase">
+                <Compass className="w-3.5 h-3.5 text-glacier" /> Coupled Trajectory &amp; Ablation Log
               </h3>
               <span className="text-[10px] font-mono text-slate-400">
-                Ekman Deflection: {drift.ekman_angle_deg}° • Coriolis f: {drift.coriolis_f} s⁻¹
+                Ekman: {drift.ekman_angle_deg}° • Coriolis f: {drift.coriolis_f} s⁻¹
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[11px] font-mono">
                 <thead>
-                  <tr className="text-slate-500 border-b border-slate-800">
+                  <tr className="text-slate-400 border-b border-chartline">
                     <th className="py-1.5 pr-3">Day</th>
                     <th className="py-1.5 pr-3">Lat / Lng</th>
                     <th className="py-1.5 pr-3">Distance</th>
@@ -756,19 +759,19 @@ export default function PhysicsSimulatorView() {
                     <th className="py-1.5">Mass Retained</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tbody className="divide-y divide-chartline/60 text-slate-300">
                   {result.timeline.slice(0, 8).map((row, idx) => {
                     const pos = result.trajectory[idx];
                     return (
                       <tr key={row.day}>
-                        <td className="py-1.5 pr-3 text-cyan-400 font-bold">D+{row.day}</td>
+                        <td className="py-1.5 pr-3 text-glacier font-bold">D+{row.day}</td>
                         <td className="py-1.5 pr-3">
                           {pos ? `${pos.lat.toFixed(2)}°, ${pos.lng.toFixed(2)}°` : '—'}
                         </td>
                         <td className="py-1.5 pr-3">{pos ? `${pos.distance_km} km` : '—'}</td>
                         <td className="py-1.5 pr-3">{row.thickness_m} m</td>
                         <td className="py-1.5 pr-3">{row.area_km2} km²</td>
-                        <td className="py-1.5 text-emerald-400 font-bold">{row.mass_retained_pct}%</td>
+                        <td className="py-1.5 text-kelp font-bold">{row.mass_retained_pct}%</td>
                       </tr>
                     );
                   })}

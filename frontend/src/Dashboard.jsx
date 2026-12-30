@@ -222,17 +222,17 @@ function ModalShell({ onClose, maxWidth = 'max-w-lg', children }) {
       role="dialog"
       aria-modal="true"
       onClick={onClose}
-      className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 bg-abyss/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`bg-slate-900 border border-cyan-500/30 rounded-2xl ${maxWidth} w-full p-6 relative shadow-2xl shadow-cyan-950/40 max-h-[90vh] overflow-y-auto`}
+        className={`bg-bulkhead border border-glacier/30 rounded-2xl ${maxWidth} w-full p-6 relative shadow-2xl shadow-cyan-950/40 max-h-[90vh] overflow-y-auto`}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-white rounded-lg bg-slate-800 hover:bg-slate-700 transition cursor-pointer"
+          className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-white rounded-lg bg-deck hover:bg-[#16344d] transition cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -325,7 +325,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
       {submittedRecord ? (
         <div className="space-y-5 py-2">
           <div className="flex flex-col items-center text-center gap-2">
-            <div className="p-3 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">
+            <div className="p-3 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-kelp">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h3 className="text-xl font-bold text-white">Field Permit Request Submitted</h3>
@@ -334,10 +334,10 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
             </p>
           </div>
 
-          <div className="bg-slate-950/80 border border-cyan-500/30 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="bg-abyss/90 border border-glacier/30 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <span className="text-[10px] uppercase text-slate-500 font-bold">Permit Reference</span>
-              <div className="font-mono font-bold text-cyan-400 text-sm">#{submittedRecord.reference}</div>
+              <div className="font-mono font-bold text-glacier text-sm">#{submittedRecord.reference}</div>
             </div>
             <div>
               <span className="text-[10px] uppercase text-slate-500 font-bold">Station</span>
@@ -365,14 +365,14 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
             <button
               type="button"
               onClick={() => generatePermitPDF(submittedRecord)}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-glacier hover:bg-glacier text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
             >
               <Download className="w-4 h-4" /> Re-download Permit PDF
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="py-2.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition cursor-pointer"
+              className="py-2.5 px-5 rounded-xl bg-deck hover:bg-[#16344d] text-slate-200 font-bold text-xs border border-chartline transition cursor-pointer"
             >
               Done
             </button>
@@ -381,7 +381,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="pr-8">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-2 py-0.5 rounded-md">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-glacier bg-glacier/10 border border-glacier/30 px-2 py-0.5 rounded-md">
               <ShieldCheck className="w-3 h-3" /> {permit.category}
             </span>
             <h3 className="text-lg font-bold text-white mt-2">{permit.title}</h3>
@@ -392,14 +392,14 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
 
           {/* Deployment Phases */}
           {Array.isArray(permit.itinerary) && permit.itinerary.length > 0 && (
-            <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+            <div className="bg-abyss/80 border border-chartline rounded-xl p-3 space-y-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-glacier">
                 Operational Phase Schedule
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {permit.itinerary.map((step, idx) => (
-                  <div key={idx} className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                    <div className="text-[10px] font-mono text-emerald-400">{step.day}</div>
+                  <div key={idx} className="p-2.5 rounded-lg bg-bulkhead border border-chartline">
+                    <div className="text-[10px] font-mono text-kelp">{step.day}</div>
                     <div className="text-[11px] font-bold text-white mt-0.5">{step.title}</div>
                     <div className="text-[10px] text-slate-400 mt-1 leading-snug">{step.details}</div>
                   </div>
@@ -423,7 +423,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
                   setError('');
                   setApplicantName(e.target.value);
                 }}
-                className="w-full mt-1 px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-500"
+                className="w-full mt-1 px-3 py-2 text-xs bg-abyss border border-chartline rounded-lg text-white focus:outline-none focus:border-glacier"
               />
             </div>
 
@@ -440,7 +440,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
                   setError('');
                   setEmail(e.target.value);
                 }}
-                className="w-full mt-1 px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-500"
+                className="w-full mt-1 px-3 py-2 text-xs bg-abyss border border-chartline rounded-lg text-white focus:outline-none focus:border-glacier"
               />
             </div>
 
@@ -457,7 +457,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
                   setError('');
                   setInstitution(e.target.value);
                 }}
-                className="w-full mt-1 px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-500"
+                className="w-full mt-1 px-3 py-2 text-xs bg-abyss border border-chartline rounded-lg text-white focus:outline-none focus:border-glacier"
               />
             </div>
 
@@ -466,7 +466,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="w-full mt-1 px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-500"
+                className="w-full mt-1 px-3 py-2 text-xs bg-abyss border border-chartline rounded-lg text-white focus:outline-none focus:border-glacier"
               >
                 <option value="Glaciologist">Glaciologist</option>
                 <option value="Radar Engineer">Radar Engineer</option>
@@ -484,7 +484,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full mt-1 px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-500"
+                className="w-full mt-1 px-3 py-2 text-xs bg-abyss border border-chartline rounded-lg text-white focus:outline-none focus:border-glacier"
               />
             </div>
 
@@ -497,7 +497,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
                   max={12}
                   value={teamSize}
                   onChange={(e) => setTeamSize(e.target.value)}
-                  className="w-full mt-1 px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full mt-1 px-3 py-2 text-xs bg-abyss border border-chartline rounded-lg text-white focus:outline-none focus:border-glacier"
                 />
               </div>
               <div>
@@ -507,7 +507,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
                   placeholder="Optional"
                   value={clearanceCode}
                   onChange={(e) => setClearanceCode(e.target.value)}
-                  className="w-full mt-1 px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full mt-1 px-3 py-2 text-xs bg-abyss border border-chartline rounded-lg text-white focus:outline-none focus:border-glacier"
                 />
               </div>
             </div>
@@ -528,8 +528,8 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
                     onClick={() => toggleEquipment(item)}
                     className={`px-2.5 py-2 text-[11px] font-medium rounded-lg border text-left transition cursor-pointer ${
                       selected
-                        ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300'
-                        : 'bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-600'
+                        ? 'bg-glacier/15 border-glacier text-glacier'
+                        : 'bg-abyss border-chartline text-slate-400 hover:text-slate-200 hover:border-slate-600'
                     }`}
                   >
                     {selected ? '✓ ' : '+ '}
@@ -541,7 +541,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
           </div>
 
           {/* Safety Compliance */}
-          <label className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer">
+          <label className="flex items-start gap-2.5 p-3 rounded-xl bg-abyss/80 border border-chartline cursor-pointer">
             <input
               type="checkbox"
               checked={protocolAccepted}
@@ -549,7 +549,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
                 setError('');
                 setProtocolAccepted(e.target.checked);
               }}
-              className="mt-0.5 accent-cyan-500"
+              className="mt-0.5 accent-glacier"
             />
             <span className="text-[11px] text-slate-300 leading-snug">
               I confirm this deployment complies with the{' '}
@@ -559,7 +559,7 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
           </label>
 
           {error && (
-            <div className="text-xs text-rose-400 bg-rose-950/40 border border-rose-500/40 px-3 py-2 rounded-lg">
+            <div className="text-xs text-kelvin bg-rose-950/40 border border-rose-500/40 px-3 py-2 rounded-lg">
               {error}
             </div>
           )}
@@ -568,13 +568,13 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-deck hover:bg-[#16344d] text-slate-300 text-xs font-bold transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold uppercase flex items-center gap-2 transition cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-glacier hover:bg-cyan-300 text-slate-950 text-xs font-bold uppercase flex items-center gap-2 transition cursor-pointer"
             >
               <FileCheck2 className="w-4 h-4" /> Submit Permit & Export PDF
             </button>
@@ -589,22 +589,22 @@ function StationPermitModal({ isOpen, onClose, permit, onSubmitPermit }) {
 const FloraFaunaCard = ({ item, onClick }) => (
   <div
     onClick={onClick}
-    className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all cursor-pointer group flex flex-col justify-between"
+    className="bg-bulkhead border border-chartline rounded-2xl overflow-hidden hover:border-glacier/45 transition-all cursor-pointer group flex flex-col justify-between"
   >
     <div>
-      <div className="h-44 overflow-hidden relative bg-slate-950">
+      <div className="h-44 overflow-hidden relative bg-abyss">
         <img
           src={item.image}
           alt={item.name}
           onError={handleImageError}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        <div className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-cyan-500/30 text-[10px] font-mono text-cyan-300">
+        <div className="absolute top-3 left-3 bg-abyss/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-glacier/30 text-[10px] font-mono text-glacier">
           {item.category}
         </div>
       </div>
       <div className="p-4">
-        <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+        <h3 className="text-base font-bold text-white group-hover:text-glacier transition-colors">
           {item.name}
         </h3>
         <p className="text-xs italic text-cyan-500/80 mb-2">{item.latinName}</p>
@@ -614,7 +614,7 @@ const FloraFaunaCard = ({ item, onClick }) => (
     <div className="p-4 pt-0">
       <button
         type="button"
-        className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold rounded-xl transition-all border border-cyan-500/20 cursor-pointer"
+        className="w-full py-2 bg-deck hover:bg-[#16344d] text-glacier text-xs font-bold rounded-xl transition-all border border-glacier/25 cursor-pointer"
       >
         View Species Profile
       </button>
@@ -623,9 +623,9 @@ const FloraFaunaCard = ({ item, onClick }) => (
 );
 
 const CryoAiAssistantCard = ({ onOpen }) => (
-  <div className="bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-4 flex items-center justify-between gap-3">
+  <div className="bg-bulkhead/85 border border-glacier/30 rounded-2xl p-4 flex items-center justify-between gap-3">
     <div className="flex items-center gap-3">
-      <div className="p-2.5 bg-cyan-500/20 text-cyan-400 rounded-xl shrink-0">
+      <div className="p-2.5 bg-glacier/15 text-glacier rounded-xl shrink-0">
         <Sparkles className="w-5 h-5 animate-pulse" />
       </div>
       <div>
@@ -638,7 +638,7 @@ const CryoAiAssistantCard = ({ onOpen }) => (
     <button
       type="button"
       onClick={onOpen}
-      className="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold rounded-xl transition-all shrink-0 cursor-pointer"
+      className="px-3 py-1.5 bg-glacier hover:bg-glacier text-slate-950 text-xs font-bold rounded-xl transition-all shrink-0 cursor-pointer"
     >
       Voice Query
     </button>
@@ -708,7 +708,7 @@ function Iceberg3DViewer({ peakHeight = 52, keelDepth = 240, icebergId = 'A-76A'
 
     const { width, height } = getSize();
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x020617);
+    scene.background = new THREE.Color(0x040b12);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.set(0, 24, 165);
@@ -865,11 +865,11 @@ function Iceberg3DViewer({ peakHeight = 52, keelDepth = 240, icebergId = 'A-76A'
   }, [peakHeight, keelDepth, icebergId]);
 
   return (
-    <div className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden border border-cyan-500/30 bg-slate-950">
+    <div className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden border border-glacier/30 bg-abyss">
       <div ref={mountRef} className="w-full h-full touch-none" />
 
-      <div className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-cyan-500/40 text-[10px] font-mono text-cyan-300 flex items-center gap-1.5">
-        <Box className="w-3.5 h-3.5 text-cyan-400" />
+      <div className="absolute top-3 left-3 bg-bulkhead/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-glacier/40 text-[10px] font-mono text-glacier flex items-center gap-1.5">
+        <Box className="w-3.5 h-3.5 text-glacier" />
         <span>DYNAMIC BATHYMETRY • DRAG TO ORBIT</span>
       </div>
 
@@ -878,7 +878,7 @@ function Iceberg3DViewer({ peakHeight = 52, keelDepth = 240, icebergId = 'A-76A'
           type="button"
           onClick={() => setAutoRotate((prev) => !prev)}
           title={autoRotate ? 'Pause rotation' : 'Resume rotation'}
-          className="p-1.5 rounded-lg bg-slate-900/85 border border-cyan-500/30 text-cyan-300 hover:bg-slate-800 transition cursor-pointer"
+          className="p-1.5 rounded-lg bg-bulkhead/90 border border-glacier/30 text-glacier hover:bg-deck transition cursor-pointer"
         >
           {autoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
         </button>
@@ -888,27 +888,27 @@ function Iceberg3DViewer({ peakHeight = 52, keelDepth = 240, icebergId = 'A-76A'
             rotationRef.current = { y: 0.4, x: 0.14 };
           }}
           title="Reset camera angle"
-          className="p-1.5 rounded-lg bg-slate-900/85 border border-cyan-500/30 text-cyan-300 hover:bg-slate-800 transition cursor-pointer"
+          className="p-1.5 rounded-lg bg-bulkhead/90 border border-glacier/30 text-glacier hover:bg-deck transition cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      <div className="absolute top-12 right-3 bg-emerald-950/80 backdrop-blur-md border border-emerald-500/50 p-2 rounded-lg text-emerald-400 font-mono text-[10px]">
+      <div className="absolute top-12 right-3 bg-emerald-950/80 backdrop-blur-md border border-emerald-500/50 p-2 rounded-lg text-kelp font-mono text-[10px]">
         <div className="font-bold">▲ HIGHEST PINNACLE</div>
         <div className="text-white text-xs font-black">
           +{peakHeight} m <span className="text-[9px] text-slate-400">(Freeboard)</span>
         </div>
       </div>
 
-      <div className="absolute bottom-3 right-3 bg-rose-950/80 backdrop-blur-md border border-rose-500/50 p-2 rounded-lg text-rose-400 font-mono text-[10px]">
+      <div className="absolute bottom-3 right-3 bg-rose-950/80 backdrop-blur-md border border-rose-500/50 p-2 rounded-lg text-kelvin font-mono text-[10px]">
         <div className="font-bold">▼ DEEPEST DRAFT KEEL</div>
         <div className="text-white text-xs font-black">
           -{keelDepth} m <span className="text-[9px] text-slate-400">(Subsurface)</span>
         </div>
       </div>
 
-      <div className="absolute top-1/2 left-3 -translate-y-1/2 bg-cyan-950/80 border border-cyan-500/50 px-2 py-0.5 rounded text-[9px] font-mono text-cyan-400">
+      <div className="absolute top-1/2 left-3 -translate-y-1/2 bg-cyan-950/80 border border-glacier/45 px-2 py-0.5 rounded text-[9px] font-mono text-glacier">
         WATERLINE (0m)
       </div>
     </div>
@@ -1553,15 +1553,15 @@ export default function Dashboard({ onBack, icebergs = [] }) {
   };
 
   return (
-    <div className="w-screen h-screen bg-slate-950 text-white flex flex-col overflow-hidden font-sans">
+    <div className="w-screen h-screen console-shell text-frost flex flex-col overflow-hidden font-sans">
       {/* HEADER */}
-      <header className="px-4 sm:px-6 py-3.5 bg-slate-900/95 border-b border-cyan-500/30 flex items-center justify-between gap-3 shrink-0">
+      <header className="px-4 sm:px-6 py-3 console-topbar flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation"
-            className="lg:hidden p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/20 cursor-pointer"
+            className="lg:hidden p-2 rounded-xl bg-deck hover:bg-[#16344d] text-glacier border border-glacier/25 cursor-pointer"
           >
             <Menu className="w-4 h-4" />
           </button>
@@ -1569,15 +1569,15 @@ export default function Dashboard({ onBack, icebergs = [] }) {
           <button
             type="button"
             onClick={() => onBack?.()}
-            className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-cyan-400 text-xs font-bold transition-all border border-cyan-500/20 cursor-pointer"
+            className="flex items-center gap-2 px-3 py-1.5 bg-deck hover:bg-[#16344d] rounded-xl text-glacier text-xs font-bold transition-all border border-glacier/25 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="hidden sm:inline">Live Map View</span>
           </button>
 
           <div className="flex items-center gap-2">
-            <Radar className="w-5 h-5 text-cyan-400 animate-pulse shrink-0" />
-            <span className="font-black tracking-wider text-xs sm:text-sm text-cyan-400 uppercase truncate">
+            <Radar className="w-5 h-5 text-glacier animate-pulse shrink-0" />
+            <span className="font-black tracking-wider text-xs sm:text-sm text-glacier uppercase truncate">
               Cryosphere Telemetry &amp; Permit Portal
             </span>
           </div>
@@ -1587,11 +1587,11 @@ export default function Dashboard({ onBack, icebergs = [] }) {
           <button
             type="button"
             onClick={() => setLiveFeedActive((prev) => !prev)}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-mono text-slate-200 transition cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-deck hover:bg-[#16344d] border border-chartline text-[11px] font-mono text-slate-200 transition cursor-pointer"
           >
             {liveFeedActive ? (
               <>
-                <Pause className="w-3 h-3 text-cyan-400" /> Live Feed
+                <Pause className="w-3 h-3 text-glacier" /> Live Feed
               </>
             ) : (
               <>
@@ -1600,7 +1600,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
             )}
           </button>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-kelp border border-emerald-500/30 text-[11px] font-bold">
             <span
               className={`w-2 h-2 rounded-full bg-emerald-400 ${liveFeedActive ? 'animate-ping' : ''}`}
             />
@@ -1618,7 +1618,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
         {mobileMenuOpen && (
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-slate-950/70 z-30 lg:hidden"
+            className="fixed inset-0 bg-abyss/80 z-30 lg:hidden"
           />
         )}
 
@@ -1626,7 +1626,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
         <aside
           className={`${
             mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-          } fixed lg:static inset-y-0 left-0 z-40 w-80 bg-slate-900/95 lg:bg-slate-900/80 border-r border-slate-800 p-4 flex flex-col gap-3 shrink-0 overflow-y-auto transition-transform duration-200`}
+          } fixed lg:static inset-y-0 left-0 z-40 w-80 bg-hull/95 lg:bg-hull/90 border-r border-chartline p-4 flex flex-col gap-3 shrink-0 overflow-y-auto transition-transform duration-200`}
         >
           <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2 flex items-center justify-between">
             <span>Portal Control Options</span>
@@ -1650,14 +1650,14 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                   onClick={() => selectMenu(item.id)}
                   className={`w-full p-3 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer ${
                     isActive
-                      ? 'bg-cyan-500/10 border-cyan-500 text-cyan-300'
-                      : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                      ? 'bg-glacier/10 border-glacier text-glacier'
+                      : 'bg-abyss/70 border-chartline/80 text-slate-400 hover:border-[#245075] hover:text-slate-200'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={`p-2 rounded-lg shrink-0 ${
-                        isActive ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-slate-400'
+                        isActive ? 'bg-glacier text-slate-950' : 'bg-bulkhead text-slate-400'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -1666,7 +1666,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       <div className="text-xs font-bold leading-tight truncate flex items-center gap-1.5">
                         {item.label}
                         {item.id === 'permits' && submittedPermits.length > 0 && (
-                          <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400 text-[9px] font-mono border border-emerald-500/40">
+                          <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-kelp text-[9px] font-mono border border-emerald-500/40">
                             {submittedPermits.length}
                           </span>
                         )}
@@ -1676,7 +1676,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                   </div>
                   <ChevronRight
                     className={`w-4 h-4 shrink-0 transition-transform ${
-                      isActive ? 'text-cyan-400 translate-x-1' : 'text-slate-600'
+                      isActive ? 'text-glacier translate-x-1' : 'text-slate-600'
                     }`}
                   />
                 </button>
@@ -1686,7 +1686,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
 
           {/* ICEBERG SELECTION LIST (TELEMETRY TAB) */}
           {activeMenu === 'telemetry' && (
-            <div className="mt-3 pt-4 border-t border-slate-800/80 flex flex-col gap-2">
+            <div className="mt-3 pt-4 border-t border-chartline/80 flex flex-col gap-2">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-1">
                 Active Radar Targets ({filteredIcebergs.length})
               </span>
@@ -1698,7 +1698,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                   value={targetSearch}
                   onChange={(e) => setTargetSearch(e.target.value)}
                   placeholder="Filter target ID or name..."
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-950 border border-slate-800 rounded-lg text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-abyss border border-chartline rounded-lg text-white focus:outline-none focus:border-glacier"
                 />
               </div>
 
@@ -1712,17 +1712,17 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       onClick={() => setSelectedIcebergId(ib.id)}
                       className={`w-full text-left p-2.5 rounded-lg border text-xs cursor-pointer transition-all flex justify-between items-center ${
                         isSelected
-                          ? 'bg-cyan-500/20 border-cyan-400 text-white font-bold'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                          ? 'bg-glacier/15 border-glacier text-white font-bold'
+                          : 'bg-abyss border-chartline text-slate-400 hover:border-[#245075]'
                       }`}
                     >
                       <div className="min-w-0 pr-2">
-                        <div className="text-cyan-300 truncate">{ib.name}</div>
+                        <div className="text-glacier truncate">{ib.name}</div>
                         <div className="text-[9px] text-slate-500 font-mono truncate">
                           {formatCoord(ib.lat, ib.lng)}
                         </div>
                       </div>
-                      <span className="text-emerald-400 font-mono text-[10px] shrink-0">
+                      <span className="text-kelp font-mono text-[10px] shrink-0">
                         {ib.speed_kts} kts
                       </span>
                     </button>
@@ -1739,7 +1739,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
         </aside>
 
         {/* RIGHT HAND SIDE MAIN CONTENT AREA */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-950">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 bg-transparent">
           {/* PHYSICS SIMULATOR */}
           {activeMenu === 'physics' && <PhysicsSimulatorView />}
 
@@ -1758,7 +1758,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                    <Radar className="w-5 h-5 text-cyan-400" /> {selectedIceberg.name}
+                    <Radar className="w-5 h-5 text-glacier" /> {selectedIceberg.name}
                   </h2>
                   <p className="text-xs font-mono text-slate-400 mt-0.5">
                     Live Position: {formatCoord(selectedIceberg.lat, selectedIceberg.lng)}
@@ -1769,14 +1769,14 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                   <button
                     type="button"
                     onClick={exportTelemetryCSV}
-                    className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-bulkhead hover:bg-deck border border-chartline text-xs font-bold text-slate-200 flex items-center gap-1.5 transition cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5 text-cyan-400" /> Export CSV
+                    <Download className="w-3.5 h-3.5 text-glacier" /> Export CSV
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveMenu('permits')}
-                    className="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-glacier hover:bg-glacier text-slate-950 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" /> Request Field Permit
                   </button>
@@ -1785,8 +1785,8 @@ export default function Dashboard({ onBack, icebergs = [] }) {
 
               {/* KPI CARDS */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <div className="bg-slate-900/80 border border-cyan-500/30 p-3.5 rounded-2xl">
-                  <span className="text-[10px] font-bold text-cyan-400 uppercase flex items-center gap-1">
+                <div className="bg-bulkhead/85 border border-glacier/30 p-3.5 rounded-2xl">
+                  <span className="text-[10px] font-bold text-glacier uppercase flex items-center gap-1">
                     <Activity className="w-3.5 h-3.5" /> Surface Area
                   </span>
                   <div className="text-xl font-mono font-black mt-1 text-white">
@@ -1795,27 +1795,27 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                   </div>
                 </div>
 
-                <div className="bg-slate-900/80 border border-emerald-500/30 p-3.5 rounded-2xl">
-                  <span className="text-[10px] font-bold text-emerald-400 uppercase flex items-center gap-1">
+                <div className="bg-bulkhead/85 border border-emerald-500/30 p-3.5 rounded-2xl">
+                  <span className="text-[10px] font-bold text-kelp uppercase flex items-center gap-1">
                     <Compass className="w-3.5 h-3.5" /> Drift Speed
                   </span>
-                  <div className="text-xl font-mono font-black mt-1 text-emerald-400">
+                  <div className="text-xl font-mono font-black mt-1 text-kelp">
                     {selectedIceberg.speed_kts}{' '}
                     <span className="text-xs text-slate-400 font-normal">kts</span>
                   </div>
                 </div>
 
-                <div className="bg-slate-900/80 border border-cyan-500/30 p-3.5 rounded-2xl">
-                  <span className="text-[10px] font-bold text-cyan-400 uppercase flex items-center gap-1">
+                <div className="bg-bulkhead/85 border border-glacier/30 p-3.5 rounded-2xl">
+                  <span className="text-[10px] font-bold text-glacier uppercase flex items-center gap-1">
                     <Layers className="w-3.5 h-3.5" /> Mass / Vol.
                   </span>
-                  <div className="text-xl font-mono font-black mt-1 text-cyan-300">
+                  <div className="text-xl font-mono font-black mt-1 text-glacier">
                     {currentVolume}{' '}
                     <span className="text-xs text-slate-400 font-normal">km³</span>
                   </div>
                 </div>
 
-                <div className="bg-slate-900/80 border border-amber-500/30 p-3.5 rounded-2xl">
+                <div className="bg-bulkhead/85 border border-amber-500/30 p-3.5 rounded-2xl">
                   <span className="text-[10px] font-bold text-amber-400 uppercase flex items-center gap-1">
                     <AlertTriangle className="w-3.5 h-3.5" /> SLR Impact
                   </span>
@@ -1827,10 +1827,10 @@ export default function Dashboard({ onBack, icebergs = [] }) {
               </div>
 
               <div className="grid grid-cols-12 gap-4">
-                <div className="col-span-12 xl:col-span-7 bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
+                <div className="col-span-12 xl:col-span-7 bg-bulkhead/60 border border-chartline rounded-2xl p-4 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
-                      <Box className="w-4 h-4 text-cyan-400" /> 3D Keel &amp; Pinnacle Topography
+                    <h3 className="text-xs font-bold text-glacier uppercase tracking-wider flex items-center gap-2">
+                      <Box className="w-4 h-4 text-glacier" /> 3D Keel &amp; Pinnacle Topography
                     </h3>
                     <span className="text-[10px] font-mono text-slate-400">
                       Ratio 1:{(currentKeelDepth / Math.max(currentPeakHeight, 1)).toFixed(1)} above/below
@@ -1841,12 +1841,12 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                     keelDepth={currentKeelDepth}
                     icebergId={selectedIceberg.id}
                   />
-                  <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                  <div className="bg-abyss/80 border border-chartline rounded-xl p-3">
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-[10px] font-bold uppercase text-slate-400">
                         Live Drift Velocity Trend (kts)
                       </span>
-                      <span className="text-[10px] font-mono text-emerald-400">
+                      <span className="text-[10px] font-mono text-kelp">
                         Current: {selectedIceberg.speed_kts} kts
                       </span>
                     </div>
@@ -1854,24 +1854,24 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                   </div>
                 </div>
 
-                <div className="col-span-12 xl:col-span-5 bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                <div className="col-span-12 xl:col-span-5 bg-bulkhead/60 border border-chartline rounded-2xl p-4 flex flex-col justify-between gap-3">
                   <div className="space-y-2.5 flex-1">
-                    <h3 className="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-cyan-400" /> Nearest Coastal Settlements
+                    <h3 className="text-xs font-bold text-glacier uppercase tracking-wider flex items-center gap-2">
+                      <MapPin className="w-4 h-4 text-glacier" /> Nearest Coastal Settlements
                     </h3>
 
                     <div className="space-y-2">
                       {nearestSettlements.map((town) => (
                         <div
                           key={town.name}
-                          className="p-3 bg-slate-950/80 border border-slate-800 rounded-xl flex items-center justify-between"
+                          className="p-3 bg-abyss/90 border border-chartline rounded-xl flex items-center justify-between"
                         >
                           <div>
                             <div className="text-xs font-bold text-slate-200">{town.name}</div>
                             <div className="text-[10px] text-slate-400">{town.country}</div>
                           </div>
                           <div className="text-right font-mono">
-                            <div className="text-xs font-bold text-cyan-400">{town.dist} NM</div>
+                            <div className="text-xs font-bold text-glacier">{town.dist} NM</div>
                             <div className="text-[9px] text-amber-400">
                               Est. ETA: {town.etaDays} Days
                             </div>
@@ -1893,7 +1893,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-cyan-400" /> Polar Research Station Supply &amp; Field Permits
+                    <ShieldCheck className="w-5 h-5 text-glacier" /> Polar Research Station Supply &amp; Field Permits
                   </h2>
                   <p className="text-xs text-slate-400 mt-1">
                     Request deployment berths, GPR radar logistics, and satellite uplink clearance
@@ -1908,8 +1908,8 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       onClick={() => setPermitAgencyFilter(agency)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         permitAgencyFilter === agency
-                          ? 'bg-cyan-500 text-slate-950'
-                          : 'bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-800'
+                          ? 'bg-glacier text-slate-950'
+                          : 'bg-bulkhead text-slate-400 border border-chartline hover:bg-deck'
                       }`}
                     >
                       {agency === 'ALL' ? 'All Operators' : agency}
@@ -1922,17 +1922,17 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                 {filteredPermits.map((permit) => (
                   <div
                     key={permit.id}
-                    className="bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition"
+                    className="bg-bulkhead/85 border border-chartline hover:border-glacier/45 rounded-2xl overflow-hidden flex flex-col justify-between transition"
                   >
                     <div>
-                      <div className="h-44 overflow-hidden relative bg-slate-950">
+                      <div className="h-44 overflow-hidden relative bg-abyss">
                         <img
                           src={permit.image}
                           alt={permit.station}
                           onError={handleImageError}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-cyan-500/30 text-[10px] font-semibold text-cyan-300">
+                        <span className="absolute top-3 left-3 bg-abyss/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-glacier/30 text-[10px] font-semibold text-glacier">
                           {permit.category}
                         </span>
                       </div>
@@ -1940,15 +1940,15 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       <div className="p-4 space-y-2">
                         <h3 className="text-base font-bold text-white">{permit.title}</h3>
                         <p className="text-xs text-slate-400 line-clamp-2">{permit.summary}</p>
-                        <div className="text-[11px] text-cyan-300/90 bg-cyan-950/40 border border-cyan-500/20 px-2.5 py-1.5 rounded-lg">
+                        <div className="text-[11px] text-glacier/90 bg-cyan-950/40 border border-glacier/25 px-2.5 py-1.5 rounded-lg">
                           Support: {permit.supportTier}
                         </div>
-                        <div className="flex items-center justify-between text-xs font-mono pt-2 border-t border-slate-800">
+                        <div className="flex items-center justify-between text-xs font-mono pt-2 border-t border-chartline">
                           <span className="text-slate-400">
                             <Clock className="w-3.5 h-3.5 inline mr-1" />
                             {permit.duration}
                           </span>
-                          <span className="text-emerald-400 font-bold">{permit.accessType}</span>
+                          <span className="text-kelp font-bold">{permit.accessType}</span>
                         </div>
                       </div>
                     </div>
@@ -1957,7 +1957,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       <button
                         type="button"
                         onClick={() => setSelectedPermit(permit)}
-                        className="w-full py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs uppercase cursor-pointer transition"
+                        className="w-full py-2.5 rounded-xl bg-glacier hover:bg-cyan-300 text-slate-950 font-bold text-xs uppercase cursor-pointer transition"
                       >
                         Request Field Permit
                       </button>
@@ -1967,10 +1967,10 @@ export default function Dashboard({ onBack, icebergs = [] }) {
               </div>
 
               {/* SUBMITTED PERMITS LEDGER */}
-              <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-3">
+              <div className="bg-bulkhead/75 border border-chartline rounded-2xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <ClipboardList className="w-4 h-4 text-cyan-400" /> Submitted Field Permits ({submittedPermits.length})
+                    <ClipboardList className="w-4 h-4 text-glacier" /> Submitted Field Permits ({submittedPermits.length})
                   </h3>
                   <span className="text-[10px] font-mono text-slate-500">Saved locally</span>
                 </div>
@@ -1984,14 +1984,14 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                     {submittedPermits.map((rec) => (
                       <div
                         key={rec.reference}
-                        className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="p-3.5 rounded-xl bg-abyss/90 border border-chartline flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-xs font-bold text-cyan-400">
+                            <span className="font-mono text-xs font-bold text-glacier">
                               #{rec.reference}
                             </span>
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-kelp border border-emerald-500/30 font-semibold">
                               {rec.status}
                             </span>
                           </div>
@@ -2005,7 +2005,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                           <button
                             type="button"
                             onClick={() => generatePermitPDF(rec)}
-                            className="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-glacier/15 hover:bg-glacier/30 border border-glacier/40 text-glacier text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
                           >
                             <Download className="w-3.5 h-3.5" /> PDF
                           </button>
@@ -2013,7 +2013,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                             type="button"
                             onClick={() => handleRemovePermit(rec.reference)}
                             aria-label="Withdraw permit"
-                            className="p-1.5 rounded-lg bg-slate-900 hover:bg-rose-950/60 border border-slate-800 hover:border-rose-500/40 text-slate-400 hover:text-rose-400 transition cursor-pointer"
+                            className="p-1.5 rounded-lg bg-bulkhead hover:bg-rose-950/60 border border-chartline hover:border-rose-500/40 text-slate-400 hover:text-kelvin transition cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -2031,7 +2031,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
             <div className="space-y-6">
               <div>
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-cyan-400" /> Historical Explorers &amp; Polar Scientists
+                  <BookOpen className="w-5 h-5 text-glacier" /> Historical Explorers &amp; Polar Scientists
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
                   Pioneers who shaped our understanding of the icy continent.
@@ -2042,7 +2042,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                 {SCIENTISTS_DATA.map((sci) => (
                   <div
                     key={sci.id}
-                    className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4"
+                    className="bg-bulkhead/85 border border-chartline rounded-2xl p-5 flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
@@ -2050,11 +2050,11 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                           src={sci.image}
                           alt={sci.name}
                           onError={handleImageError}
-                          className="w-12 h-12 rounded-full object-cover border border-cyan-500/40"
+                          className="w-12 h-12 rounded-full object-cover border border-glacier/40"
                         />
                         <div>
                           <h3 className="text-sm font-bold text-white">{sci.name}</h3>
-                          <span className="text-[10px] font-mono text-cyan-400">{sci.years}</span>
+                          <span className="text-[10px] font-mono text-glacier">{sci.years}</span>
                         </div>
                       </div>
                       <div className="text-xs text-amber-300 font-medium bg-amber-950/30 border border-amber-500/20 p-2 rounded-lg">
@@ -2065,7 +2065,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                     <button
                       type="button"
                       onClick={() => setSelectedScientist(sci)}
-                      className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold rounded-xl transition-all border border-cyan-500/20 cursor-pointer"
+                      className="w-full py-2 bg-deck hover:bg-[#16344d] text-glacier text-xs font-bold rounded-xl transition-all border border-glacier/25 cursor-pointer"
                     >
                       Read Full Contribution
                     </button>
@@ -2081,7 +2081,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                    <Fish className="w-5 h-5 text-cyan-400" /> Unique Ecosystem: Antarctic Flora &amp; Fauna
+                    <Fish className="w-5 h-5 text-glacier" /> Unique Ecosystem: Antarctic Flora &amp; Fauna
                   </h2>
                   <p className="text-xs text-slate-400 mt-1">
                     Discover species thriving in Earth&apos;s most extreme biome.
@@ -2096,8 +2096,8 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       onClick={() => setFloraFilter(grp)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition cursor-pointer ${
                         floraFilter === grp
-                          ? 'bg-cyan-500 text-slate-950'
-                          : 'bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-800'
+                          ? 'bg-glacier text-slate-950'
+                          : 'bg-bulkhead text-slate-400 border border-chartline hover:bg-deck'
                       }`}
                     >
                       {grp}
@@ -2123,7 +2123,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
             <div className="space-y-6">
               <div>
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                  <Camera className="w-5 h-5 text-cyan-400" /> Antarctic Landmarks &amp; Glacial Bays
+                  <Camera className="w-5 h-5 text-glacier" /> Antarctic Landmarks &amp; Glacial Bays
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
                   Survey corridors and iconic sites across the frozen continent.
@@ -2134,17 +2134,17 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                 {PLACES_DATA.map((place) => (
                   <div
                     key={place.id}
-                    className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between"
+                    className="bg-bulkhead/85 border border-chartline rounded-2xl overflow-hidden flex flex-col justify-between"
                   >
                     <div>
-                      <div className="h-44 overflow-hidden relative bg-slate-950">
+                      <div className="h-44 overflow-hidden relative bg-abyss">
                         <img
                           src={place.image}
                           alt={place.name}
                           onError={handleImageError}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-cyan-500/30 text-[10px] font-mono text-cyan-300">
+                        <span className="absolute top-3 left-3 bg-abyss/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-glacier/30 text-[10px] font-mono text-glacier">
                           {place.coordinates}
                         </span>
                       </div>
@@ -2157,7 +2157,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       <button
                         type="button"
                         onClick={() => setSelectedPlace(place)}
-                        className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold rounded-xl transition-all border border-cyan-500/20 cursor-pointer"
+                        className="w-full py-2 bg-deck hover:bg-[#16344d] text-glacier text-xs font-bold rounded-xl transition-all border border-glacier/25 cursor-pointer"
                       >
                         Explore Location
                       </button>
@@ -2191,8 +2191,8 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       onClick={() => setReviewCategory(cat)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer ${
                         reviewCategory === cat
-                          ? 'bg-cyan-500 text-slate-950'
-                          : 'bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-800'
+                          ? 'bg-glacier text-slate-950'
+                          : 'bg-bulkhead text-slate-400 border border-chartline hover:bg-deck'
                       }`}
                     >
                       {cat}
@@ -2208,15 +2208,15 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                     return (
                       <div
                         key={rev.id}
-                        className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl space-y-2"
+                        className="bg-bulkhead/85 border border-chartline p-4 rounded-2xl space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-bold text-white text-sm">{rev.author}</span>
-                            <span className="text-[10px] bg-cyan-950 text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded-full font-mono">
+                            <span className="text-[10px] bg-cyan-950 text-glacier border border-glacier/30 px-2 py-0.5 rounded-full font-mono">
                               {rev.badge}
                             </span>
-                            <span className="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] bg-deck text-slate-300 px-2 py-0.5 rounded-full">
                               {rev.type}
                             </span>
                           </div>
@@ -2232,7 +2232,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                             />
                           ))}
                         </div>
-                        <h4 className="text-xs font-bold text-cyan-300">{rev.title}</h4>
+                        <h4 className="text-xs font-bold text-glacier">{rev.title}</h4>
                         <p className="text-xs text-slate-300 leading-relaxed">{rev.comment}</p>
                         <div className="pt-1">
                           <button
@@ -2240,8 +2240,8 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                             onClick={() => handleToggleLike(rev.id)}
                             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
                               liked
-                                ? 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300'
-                                : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                                ? 'bg-glacier/15 border-glacier/40 text-glacier'
+                                : 'bg-abyss border-chartline text-slate-400 hover:text-white'
                             }`}
                           >
                             <ThumbsUp className="w-3 h-3" /> Helpful ({rev.likes})
@@ -2251,7 +2251,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                     );
                   })}
                   {filteredReviews.length === 0 && (
-                    <div className="p-6 text-center text-xs text-slate-500 bg-slate-900/50 border border-slate-800 rounded-2xl">
+                    <div className="p-6 text-center text-xs text-slate-500 bg-bulkhead/50 border border-chartline rounded-2xl">
                       No reviews in this category yet.
                     </div>
                   )}
@@ -2259,10 +2259,10 @@ export default function Dashboard({ onBack, icebergs = [] }) {
 
                 <form
                   onSubmit={handleAddReview}
-                  className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl space-y-3 h-fit"
+                  className="bg-bulkhead/85 border border-chartline p-4 rounded-2xl space-y-3 h-fit"
                 >
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-cyan-400" /> Submit Review
+                    <MessageSquare className="w-4 h-4 text-glacier" /> Submit Review
                   </h3>
                   <div>
                     <label className="text-[10px] text-slate-400 font-bold uppercase">
@@ -2276,7 +2276,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                         setNewReviewAuthor(e.target.value);
                       }}
                       placeholder="e.g. Dr. Alex Mercer"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white mt-1 focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-abyss border border-chartline rounded-xl px-3 py-2 text-xs text-white mt-1 focus:outline-none focus:border-glacier"
                     />
                   </div>
                   <div>
@@ -2286,7 +2286,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                     <select
                       value={newReviewType}
                       onChange={(e) => setNewReviewType(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white mt-1 focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-abyss border border-chartline rounded-xl px-3 py-2 text-xs text-white mt-1 focus:outline-none focus:border-glacier"
                     >
                       <option value="Field Ops">Field Ops</option>
                       <option value="Permits">Permits</option>
@@ -2301,7 +2301,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                     <select
                       value={newReviewRating}
                       onChange={(e) => setNewReviewRating(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white mt-1 focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-abyss border border-chartline rounded-xl px-3 py-2 text-xs text-white mt-1 focus:outline-none focus:border-glacier"
                     >
                       <option value={5}>5 Stars - Outstanding</option>
                       <option value={4}>4 Stars - Great</option>
@@ -2322,13 +2322,13 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                         setNewReviewText(e.target.value);
                       }}
                       placeholder="Share your field or portal experience..."
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white mt-1 focus:outline-none focus:border-cyan-500 resize-none"
+                      className="w-full bg-abyss border border-chartline rounded-xl p-3 text-xs text-white mt-1 focus:outline-none focus:border-glacier resize-none"
                     />
                   </div>
-                  {reviewError && <div className="text-[11px] text-rose-400">{reviewError}</div>}
+                  {reviewError && <div className="text-[11px] text-kelvin">{reviewError}</div>}
                   <button
                     type="submit"
-                    className="w-full py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl transition-all cursor-pointer"
+                    className="w-full py-2.5 bg-glacier hover:bg-glacier text-slate-950 font-bold text-xs rounded-xl transition-all cursor-pointer"
                   >
                     Post Review
                   </button>
@@ -2343,7 +2343,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                    <Flame className="w-5 h-5 text-rose-500" /> Glacial Ice Melt Impact Calculator
+                    <Flame className="w-5 h-5 text-kelvin" /> Glacial Ice Melt Impact Calculator
                   </h2>
                   <p className="text-xs text-slate-400 mt-1">
                     Estimate your lifetime footprint and corresponding Antarctic ice loss contribution.
@@ -2357,7 +2357,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       setFlightsPerYear(0);
                       setCarKmPerYear(2000);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-emerald-400 cursor-pointer flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-bulkhead hover:bg-deck border border-chartline text-[10px] font-bold text-kelp cursor-pointer flex items-center gap-1"
                   >
                     <SlidersHorizontal className="w-3 h-3" /> Low Impact
                   </button>
@@ -2367,7 +2367,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       setFlightsPerYear(2);
                       setCarKmPerYear(10000);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-cyan-400 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-bulkhead hover:bg-deck border border-chartline text-[10px] font-bold text-glacier cursor-pointer"
                   >
                     Typical
                   </button>
@@ -2377,19 +2377,19 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       setFlightsPerYear(10);
                       setCarKmPerYear(25000);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-rose-400 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-bulkhead hover:bg-deck border border-chartline text-[10px] font-bold text-kelvin cursor-pointer"
                   >
                     Frequent Flyer
                   </button>
                 </div>
               </div>
 
-              <div className="bg-slate-900/80 border border-slate-800 p-6 rounded-2xl space-y-6">
+              <div className="bg-bulkhead/85 border border-chartline p-6 rounded-2xl space-y-6">
                 <div className="space-y-4">
                   <div>
                     <div className="flex justify-between text-xs font-bold mb-1">
                       <span className="text-slate-300">Your Age</span>
-                      <span className="text-cyan-400 font-mono">{age} years</span>
+                      <span className="text-glacier font-mono">{age} years</span>
                     </div>
                     <input
                       type="range"
@@ -2397,14 +2397,14 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       max="80"
                       value={age}
                       onChange={(e) => setAge(Number(e.target.value))}
-                      className="w-full accent-cyan-500 bg-slate-950 rounded-lg cursor-pointer"
+                      className="w-full accent-glacier bg-abyss rounded-lg cursor-pointer"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between text-xs font-bold mb-1">
                       <span className="text-slate-300">Flights Per Year</span>
-                      <span className="text-cyan-400 font-mono">{flightsPerYear} flights</span>
+                      <span className="text-glacier font-mono">{flightsPerYear} flights</span>
                     </div>
                     <input
                       type="range"
@@ -2412,14 +2412,14 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       max="20"
                       value={flightsPerYear}
                       onChange={(e) => setFlightsPerYear(Number(e.target.value))}
-                      className="w-full accent-cyan-500 bg-slate-950 rounded-lg cursor-pointer"
+                      className="w-full accent-glacier bg-abyss rounded-lg cursor-pointer"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between text-xs font-bold mb-1">
                       <span className="text-slate-300">Car Travel (km / year)</span>
-                      <span className="text-cyan-400 font-mono">
+                      <span className="text-glacier font-mono">
                         {carKmPerYear.toLocaleString()} km
                       </span>
                     </div>
@@ -2430,7 +2430,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       step="1000"
                       value={carKmPerYear}
                       onChange={(e) => setCarKmPerYear(Number(e.target.value))}
-                      className="w-full accent-cyan-500 bg-slate-950 rounded-lg cursor-pointer"
+                      className="w-full accent-glacier bg-abyss rounded-lg cursor-pointer"
                     />
                   </div>
                 </div>
@@ -2441,7 +2441,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                     <span>Annual Emissions Share</span>
                     <span className="text-white font-bold">{annualTotal.toFixed(1)} t CO₂ / yr</span>
                   </div>
-                  <div className="h-3 w-full rounded-full overflow-hidden flex bg-slate-950">
+                  <div className="h-3 w-full rounded-full overflow-hidden flex bg-abyss">
                     <div style={{ width: `${basePct}%` }} className="bg-slate-500" title="Base" />
                     <div style={{ width: `${carPct}%` }} className="bg-amber-400" title="Car" />
                     <div style={{ width: `${flightPct}%` }} className="bg-rose-500" title="Flights" />
@@ -2449,13 +2449,13 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                   <div className="flex flex-wrap gap-4 text-[10px] text-slate-400 font-mono">
                     <span>■ Base Living: {basePct}%</span>
                     <span className="text-amber-300">■ Car Travel: {carPct}%</span>
-                    <span className="text-rose-400">■ Flights: {flightPct}%</span>
+                    <span className="text-kelvin">■ Flights: {flightPct}%</span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-800">
-                  <div className="p-4 bg-slate-950/80 border border-rose-500/30 rounded-xl">
-                    <span className="text-[10px] font-bold text-rose-400 uppercase">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-chartline">
+                  <div className="p-4 bg-abyss/90 border border-rose-500/30 rounded-xl">
+                    <span className="text-[10px] font-bold text-kelvin uppercase">
                       Estimated Lifetime CO₂
                     </span>
                     <div className="text-2xl font-mono font-black text-white mt-1">
@@ -2463,11 +2463,11 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                       <span className="text-xs font-normal text-slate-400">Tons</span>
                     </div>
                   </div>
-                  <div className="p-4 bg-slate-950/80 border border-cyan-500/30 rounded-xl">
-                    <span className="text-[10px] font-bold text-cyan-400 uppercase">
+                  <div className="p-4 bg-abyss/90 border border-glacier/30 rounded-xl">
+                    <span className="text-[10px] font-bold text-glacier uppercase">
                       Est. Antarctic Ice Melted
                     </span>
-                    <div className="text-2xl font-mono font-black text-cyan-300 mt-1">
+                    <div className="text-2xl font-mono font-black text-glacier mt-1">
                       {iceMeltTons.toLocaleString()}{' '}
                       <span className="text-xs font-normal text-slate-400">Tons</span>
                     </div>
@@ -2500,7 +2500,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
       {selectedFloraFauna && (
         <ModalShell onClose={() => setSelectedFloraFauna(null)}>
           <div className="space-y-4">
-            <div className="h-48 overflow-hidden rounded-xl bg-slate-950">
+            <div className="h-48 overflow-hidden rounded-xl bg-abyss">
               <img
                 src={selectedFloraFauna.image}
                 alt={selectedFloraFauna.name}
@@ -2509,7 +2509,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
               />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-cyan-400 uppercase">
+              <span className="text-[10px] font-bold text-glacier uppercase">
                 {selectedFloraFauna.category}
               </span>
               <h3 className="text-lg font-bold text-white">{selectedFloraFauna.name}</h3>
@@ -2529,8 +2529,8 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                 <strong>Evolutionary Adaptation:</strong> {selectedFloraFauna.adaptation}
               </p>
             </div>
-            <div className="pt-2 border-t border-slate-800">
-              <h4 className="text-xs font-bold text-cyan-400 mb-1">Key Facts:</h4>
+            <div className="pt-2 border-t border-chartline">
+              <h4 className="text-xs font-bold text-glacier mb-1">Key Facts:</h4>
               <ul className="list-disc list-inside text-xs text-slate-400 space-y-1">
                 {selectedFloraFauna.facts.map((fact, idx) => (
                   <li key={idx}>{fact}</li>
@@ -2545,7 +2545,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
       {selectedPlace && (
         <ModalShell onClose={() => setSelectedPlace(null)}>
           <div className="space-y-4">
-            <div className="h-48 overflow-hidden rounded-xl bg-slate-950">
+            <div className="h-48 overflow-hidden rounded-xl bg-abyss">
               <img
                 src={selectedPlace.image}
                 alt={selectedPlace.name}
@@ -2554,7 +2554,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
               />
             </div>
             <div>
-              <span className="text-[10px] font-mono text-cyan-400">
+              <span className="text-[10px] font-mono text-glacier">
                 {selectedPlace.coordinates} • {selectedPlace.category}
               </span>
               <h3 className="text-lg font-bold text-white">{selectedPlace.name}</h3>
@@ -2568,8 +2568,8 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                 <strong>Safety / Ice Status:</strong> {selectedPlace.safetyRating}
               </p>
             </div>
-            <div className="pt-2 border-t border-slate-800">
-              <h4 className="text-xs font-bold text-cyan-400 mb-1">Survey Highlights:</h4>
+            <div className="pt-2 border-t border-chartline">
+              <h4 className="text-xs font-bold text-glacier mb-1">Survey Highlights:</h4>
               <ul className="list-disc list-inside text-xs text-slate-400 space-y-1">
                 {selectedPlace.highlights.map((h, idx) => (
                   <li key={idx}>{h}</li>
@@ -2581,7 +2581,7 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                 href={selectedPlace.formoredetails}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-glacier hover:text-glacier"
               >
                 Reference Documentation <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -2599,11 +2599,11 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                 src={selectedScientist.image}
                 alt={selectedScientist.name}
                 onError={handleImageError}
-                className="w-16 h-16 rounded-full object-cover border border-cyan-500/40 shrink-0"
+                className="w-16 h-16 rounded-full object-cover border border-glacier/40 shrink-0"
               />
               <div>
                 <h3 className="text-lg font-bold text-white">{selectedScientist.name}</h3>
-                <p className="text-xs text-cyan-400 font-mono">{selectedScientist.years}</p>
+                <p className="text-xs text-glacier font-mono">{selectedScientist.years}</p>
               </div>
             </div>
             <div className="space-y-2 text-xs text-slate-300">
@@ -2617,8 +2617,8 @@ export default function Dashboard({ onBack, icebergs = [] }) {
                 <strong>Historical Legacy:</strong> {selectedScientist.contribution}
               </p>
             </div>
-            <div className="pt-2 border-t border-slate-800">
-              <h4 className="text-xs font-bold text-cyan-400 mb-1">Mission Timeline:</h4>
+            <div className="pt-2 border-t border-chartline">
+              <h4 className="text-xs font-bold text-glacier mb-1">Mission Timeline:</h4>
               <ul className="list-disc list-inside text-xs text-slate-400 space-y-1">
                 {selectedScientist.timeline.map((t, idx) => (
                   <li key={idx}>{t}</li>
