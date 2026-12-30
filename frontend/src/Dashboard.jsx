@@ -35,9 +35,13 @@ import {
   Trash2,
   ClipboardList,
   SlidersHorizontal,
+  Atom,
 } from 'lucide-react';
 import AiVoiceAssistant from './AiVoiceAssistant';
 import ResearchStationsView from './ResearchStationsView';
+import PhysicsSimulatorView from './PhysicsSimulatorView';
+
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 // --- FALLBACK IMAGE & UTILITIES ---
 const FALLBACK_POLAR_IMAGE =
@@ -1273,6 +1277,7 @@ const INITIAL_REVIEWS = [
 
 const NAV_MENU_ITEMS = [
   { id: 'telemetry', label: 'Telemetry & 3D Topography', icon: Activity, desc: 'Real-time radar & 3D keel depth' },
+  { id: 'physics', label: 'Physics & Drift Simulator', icon: Atom, desc: 'Hydrostatics, Ekman drift & melt' },
   { id: 'stations', label: 'Antarctic Research Stations', icon: Building2, desc: 'Outpost locations, operators & purpose' },
   { id: 'permits', label: 'Station Supply & Permits', icon: ShieldCheck, desc: 'Field berths, GPR & uplink' },
   { id: 'history', label: 'History & Scientists', icon: BookOpen, desc: 'Explorers, research & stations' },
@@ -1373,12 +1378,28 @@ export default function Dashboard({ onBack, icebergs = [] }) {
     return STATION_PERMITS.filter((p) => p.agency === permitAgencyFilter);
   }, [permitAgencyFilter]);
 
-  const handlePermitSubmitted = (record) => {
+  const handlePermitSubmitted = async (record) => {
     setSubmittedPermits((prev) => [record, ...prev]);
+    try {
+      await fetch(`${API_BASE}/api/permits`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record),
+      });
+    } catch {
+      // localStorage already persisted the record if backend is offline
+    }
   };
 
-  const handleRemovePermit = (reference) => {
+  const handleRemovePermit = async (reference) => {
     setSubmittedPermits((prev) => prev.filter((p) => p.reference !== reference));
+    try {
+      await fetch(`${API_BASE}/api/permits/${encodeURIComponent(reference)}`, {
+        method: 'DELETE',
+      });
+    } catch {
+      // ignore offline delete error
+    }
   };
 
   // Detail & assistant modals
@@ -1719,6 +1740,9 @@ export default function Dashboard({ onBack, icebergs = [] }) {
 
         {/* RIGHT HAND SIDE MAIN CONTENT AREA */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-950">
+          {/* PHYSICS SIMULATOR */}
+          {activeMenu === 'physics' && <PhysicsSimulatorView />}
+
           {/* RESEARCH STATIONS */}
           {activeMenu === 'stations' && (
             <ResearchStationsView
